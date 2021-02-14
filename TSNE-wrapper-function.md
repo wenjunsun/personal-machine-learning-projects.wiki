@@ -9,6 +9,8 @@ import plotly.express as px
 
 ```
 # visualize a dataset X, colored by y, in dimension (2, 3).
+# right now TSNE works with categorical data with hamming distance.
+# if data is numerical, use euclidean distance.
 def TSNE_graph(X, y, dimension, perplexity, num_iter):
   if dimension == 2:
     model = TSNE(n_components = dimension, perplexity= perplexity, random_state=0, metric = 'hamming', n_iter=num_iter)
